@@ -328,9 +328,34 @@ function stopAutoplay(id) {
     }
 }
 
+/* ════════════════════════════════════════════════════════════════
+   PROJECTS — TAP / KEYBOARD EXPAND SUPPORT (COMPLEMENTS CSS HOVER)
+   ════════════════════════════════════════════════════════════════ */
+function initProjectCards() {
+    const cards = document.querySelectorAll('.project-card');
+    cards.forEach(card => {
+        card.addEventListener('click', e => {
+            if (e.target.closest('a, button')) return;
+            const willOpen = !card.classList.contains('is-open');
+            cards.forEach(c => c.classList.remove('is-open'));
+            if (willOpen) card.classList.add('is-open');
+        });
+        card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                card.classList.toggle('is-open');
+            }
+        });
+    });
+}
+
 /* Boot */
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCarousels);
+    document.addEventListener('DOMContentLoaded', () => {
+        initCarousels();
+        initProjectCards();
+    });
 } else {
     initCarousels();
+    initProjectCards();
 }
